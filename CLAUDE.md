@@ -1,4 +1,4 @@
-# Oyun odası — Claude için notlar
+# Çınaraltı — Claude için notlar
 
 Ayrıntılı plan ve durum için PLAN.md'yi oku; bir aşama bitince oradaki "Durum" listesini güncelle.
 

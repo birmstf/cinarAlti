@@ -1,4 +1,4 @@
-# Oyun odası
+# Çınaraltı
 
 Büyük taşlı, sade, reklamsız ve Türkçe bir oyun uygulaması. Android telefonda tarayıcıdan açılıp "Ana ekrana ekle" ile normal bir uygulama gibi kullanılır (PWA), internetsiz çalışır.
 

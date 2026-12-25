@@ -1,4 +1,4 @@
-# Oyun odası: plan
+# Çınaraltı: plan
 
 ## Amaç
 Mahjong (Vita Mahjong tarzı) ve Solitaire seven, yaşça büyük bir oyuncu için Android telefonunda çalışan tek bir uygulama. Arayüz tamamen Türkçe, reklam yok, internet gerekmiyor.
@@ -26,7 +26,7 @@ Mahjong (Vita Mahjong tarzı) ve Solitaire seven, yaşça büyük bir oyuncu iç
 - Yayın: GitHub Pages (ücretsiz). İstenirse sonra APK (Capacitor veya TWA)
 
 ## Aşamalar
-1. **Ana menü ve Mahjong** — taslak hazır (`index.html`), henüz telefonda denenmedi
+1. **Ana menü ve Mahjong** — bitti (`index.html`), masaüstü tarayıcıda telefon boyutlarında test edildi; gerçek telefonda denenecek
 2. Solitaire
 3. Sudoku ve Spider Solitaire
 4. Ayarlar (yazı boyutu, ses), istatistikler, PWA kurulumu, GitHub Pages yayını
@@ -35,6 +35,6 @@ Her aşamanın sonunda telefonda denenip taş/kart boyutu ve renkler birlikte de
 
 ## Durum
 - [x] Plan
-- [~] Aşama 1: Mahjong taslağı yazıldı; test edilmedi, oyunlar tek dosyada (`index.html`)
+- [x] Aşama 1: Ana menü ve Mahjong; üç seviye baştan sona oynanarak test edildi (360 px dikey, yatay), oyunlar tek dosyada (`index.html`)
 - [ ] Aşama 1'i telefonda denemek, gerekirse dosyaları ayırmak (`js/`, `css/`)
 - [ ] Aşama 2–4
