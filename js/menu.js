@@ -31,13 +31,13 @@
   }
   const STATS = [
     ['Mahjong', {kolay: 'Kolay', orta: 'Orta', zor: 'Zor'}], ['Solitaire', {sol1: '1 kart', sol3: '3 kart'}],
-    ['Sudoku', {sudkolay: 'Kolay', sudorta: 'Orta', sudzor: 'Zor'}], ['Spider', {spi1: '1 takım', spi2: '2 takım', spi4: '4 takım'}]];
+    ['Sudoku', {sudkolay: 'Kolay', sudorta: 'Orta', sudzor: 'Zor'}], ['Spider', {spi1: '1 takım', spi2: '2 takım', spi4: '4 takım'}], ['Kelime', {}]];
   function stats() {
-    const el = document.createElement('div'), any = Object.values(S.stats).some(x => x.won); el.className = 'st';
-    el.innerHTML = STATS.map(([g, ks]) => `<h3>${g}</h3>` + Object.entries(ks).map(([k, n]) => {
+    const yol = {Mahjong: 'mj', Kelime: 'kel'}, el = document.createElement('div'), any = Object.values(S.stats).some(x => x.won); el.className = 'st';
+    el.innerHTML = STATS.map(([g, ks]) => `<h3>${g}</h3>` + (yol[g] ? `<div><span>Yolculuk</span><span>${yolText(yol[g], GAMES[yol[g]].yol)}</span></div>` : '') + Object.entries(ks).map(([k, n]) => {
       const st = S.stats[k]; return `<div><span>${n}</span><span>${st?.won ? `${st.won} kez · en iyi ${fmt(st.best)}` : 'Henüz bitmedi'}</span></div>`;
     }).join('')).join('');
-    menuDialog('İstatistikler', el, [{...close, c: 'pri'}, any && {t: 'Hepsini sıfırla', f: () => menuDialog('Emin misin?', 'Bitirme sayıları ve en iyi süreler silinecek. Yarım kalan oyunlar durur.', [
+    menuDialog('İstatistikler', el, [{...close, c: 'pri'}, any && {t: 'Hepsini sıfırla', f: () => menuDialog('Emin misin?', 'Bitirme sayıları ve en iyi süreler silinecek. Yarım kalan oyunlar ve bölüm yolculuğun durur.', [
       {t: 'Hayır, kalsın', c: 'pri', f: stats}, {t: 'Evet, sıfırla', f: () => { S.stats = {}; save(); stats(); }}])}]);
   }
   $('settings').onclick = () => settings(); $('stats').onclick = stats;
@@ -49,8 +49,10 @@
   $('install').onclick = () => { $('install').hidden = true; prompt?.prompt(); prompt = null; };
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
+  $('artKel').innerHTML = `<rect width="400" height="130" rx="14" fill="#0e4a3b"/>` + [...'KELİME'].map((h, i) => `<g transform="rotate(${i % 2 ? 4 : -4} ${65 + i * 54} 65)"><rect x="${43 + i * 54}" y="45" width="46" height="46" rx="9" fill="#c7b27c"/><rect x="${41 + i * 54}" y="41" width="46" height="46" rx="9" fill="#fffdf5"/><text x="${64 + i * 54}" y="75" text-anchor="middle" font-size="31" font-weight="900" fill="${i % 2 ? RED : NAVY}" font-family="Nunito,sans-serif">${h}</text></g>`).join('');
+
   document.querySelectorAll('[data-game]').forEach(b => b.onclick = () => enter(b.dataset.game));
-  try { const s = upgrade(JSON.parse(localStorage.getItem('oyunodasi'))); if (s) Object.assign(S, s); } catch (e) {}
+  try { const s = upgrade(JSON.parse(localStorage.getItem('oyunodasi'))); if (s) Object.assign(S, s, {yol: {...S.yol, ...s.yol}}); } catch (e) {}
   sndLabel(); applyFont();
   if (history.state?.dlg) history.back();
   show(active(S.screen) ? S.screen : 'menu');

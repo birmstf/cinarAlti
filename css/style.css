@@ -62,7 +62,7 @@ h1{font-size:clamp(36px,9vw,52px);line-height:1.05;margin:0 0 6px;font-weight:90
 .btns button small{display:block;font-size:calc(16px*var(--fs));font-weight:700;opacity:.8}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#1d1a14;color:#fff;padding:12px 20px;border-radius:14px;font-weight:800;font-size:calc(18px*var(--fs));opacity:0;transition:opacity .3s;pointer-events:none;z-index:60000;text-align:center;max-width:90vw}
 .toast.on{opacity:1}
-#sud.on~.toast{top:6px;bottom:auto}
+#sud.on~.toast,#kel.on~.toast{top:6px;bottom:auto}
 .cf{position:fixed;top:-24px;width:11px;height:17px;z-index:49000;animation:fall 3s linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(115vh) rotate(800deg)}}
 /* Kartlar */
@@ -77,6 +77,33 @@ h1{font-size:clamp(36px,9vw,52px);line-height:1.05;margin:0 0 6px;font-weight:90
 .k b{position:absolute;left:5%;top:3%;font-size:calc(var(--cw)*.52);line-height:1;font-weight:900;letter-spacing:-.08em}
 .k .sm{position:absolute;right:5%;top:calc(var(--cw)*.09);width:32%}
 .k .lg{position:absolute;left:24%;bottom:7%;width:52%}
+
+/* Bölüm yolculuğu */
+.card.wide{grid-column:1/-1}
+.yol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:min(56vh,460px);overflow-y:auto;margin-bottom:14px;padding:4px;position:relative}
+.yol button{min-height:64px;border:0;border-radius:16px;background:#e9dfc4;color:#1d1a14;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.yol b{font-size:calc(22px*var(--fs));line-height:1;font-weight:900}
+.yol svg{height:48px;width:80%}
+.yol span{font-size:17px;line-height:1;font-weight:800;color:#8a5a00}
+.yol .now{background:#ffd95a;box-shadow:0 0 0 3px #ff8c00}
+.yol .now span{color:#1d1a14}
+.yol button:disabled{opacity:.55}
+.yol button:disabled span{color:#1d1a14}
+
+/* Kelime */
+#kel-area{flex-direction:column;gap:8px;padding:4px 8px}
+.kw{flex:1;min-height:0;width:100%;overflow-y:auto;display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;align-content:safe center}
+.kw div{display:flex;gap:3px}
+.kw i{font-style:normal;width:var(--kc);height:calc(var(--kc)*1.12);border-radius:7px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:calc(var(--kc)*.72);line-height:1;color:#ffd95a}
+.kw .ok i{background:var(--ivory);color:#1d1a14}
+.kcur{display:flex;align-items:center;gap:8px;width:100%;max-width:520px}
+.kcur button{min-height:54px;min-width:54px;border:0;border-radius:14px;font-weight:900;font-size:19px;padding:0 14px;background:var(--ivory);color:#1d1a14}
+.kcur #kel-ok{background:var(--gold)}
+.kcur button:disabled{opacity:.45}
+.kcur output{flex:1;text-align:center;font-weight:900;font-size:27px;line-height:1.1;letter-spacing:.04em;min-height:1.1em}
+.kr{position:relative;flex:none;width:var(--kr);height:var(--kr);border-radius:50%;background:rgba(0,0,0,.2);touch-action:none}
+.kr button{position:absolute;width:58px;height:58px;margin:-29px;border:0;border-radius:50%;background:var(--ivory);color:#1b2a5c;font-weight:900;font-size:33px;line-height:1;padding:0;box-shadow:0 4px 0 #c9b88c;transition:left .25s,top .25s}
+.kr button.on{background:#ffd95a;box-shadow:0 0 0 3px #ff8c00}
 
 /* Sudoku */
 .sgrid{display:grid;grid-template:repeat(9,1fr)/repeat(9,1fr);background:#fffdf5;border:3px solid #1b2a5c;border-radius:8px;overflow:hidden;color:#1f4fa8}
@@ -108,6 +135,11 @@ h1{font-size:clamp(36px,9vw,52px);line-height:1.05;margin:0 0 6px;font-weight:90
   .tools button{min-height:48px}
   .tools svg{width:22px;height:22px}
   .toast{bottom:16px}
+  #kel-area{display:grid;grid-template-columns:minmax(0,1fr) var(--kr);grid-template-rows:minmax(0,1fr) auto;padding:8px}
+  .kr{grid-column:2;grid-row:1/3;align-self:center}
+  .kcur button{padding:0 9px;font-size:18px}
+  .kcur output{font-size:21px}
+  .yol{grid-template-columns:repeat(6,minmax(0,1fr))}
   .pad{grid-template-columns:repeat(3,52px);align-content:center;padding:4px}
   #sud .bar{width:112px}
   #sud .tools{gap:6px;padding:4px 8px}

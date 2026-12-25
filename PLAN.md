@@ -41,4 +41,7 @@ Her aşamanın sonunda telefonda denenip taş/kart boyutu ve renkler birlikte de
 - [x] Aşama 3: Sudoku (tek çözümlü, 3 seviye) ve Spider (1, 2, 4 takım; 4 takımda dağıtım rastgele)
 - [ ] Dört oyunu gerçek telefonda denemek
 - [x] Aşama 4: Ayarlar (yazı boyutu, ses, Sudoku hataları), istatistikler, PWA (internetsiz çalışma, ana ekrana ekleme)
+- [x] Mahjong'a 13 yeni şekil ve 48 bölümlük yolculuk (yıldızlı)
+- [x] Kelime oyunu: 60 bölüm, ek kelimeler Zemberek sözlüğünden tanınır
+- [ ] Sonraki fikirler: tavla, günün oyunu, FreeCell, dama, okey
 - [ ] GitHub Pages yayını: depo gizli; ücretsiz hesapta önce herkese açık yapılması gerekiyor

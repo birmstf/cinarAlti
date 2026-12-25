@@ -7,7 +7,7 @@ const fmt = s => `${Math.floor(s / 60)} dk ${s % 60} sn`;
 /* ---------- Kayıt ----------
    Her oyunun durumu S[id] altında; ortak alanlar: h (geri al), t (saniye), done. */
 const SAVE_V = 2;
-const S = {v: SAVE_V, screen: 'menu', sound: true, sudErr: true, font: 0, stats: {}, mj: null, sol: null, sud: null, spi: null};
+const S = {v: SAVE_V, screen: 'menu', sound: true, sudErr: true, font: 0, stats: {}, mj: null, sol: null, sud: null, spi: null, kel: null, yol: {mj: [], kel: []}};
 function save() { try { localStorage.setItem('oyunodasi', JSON.stringify(S)); } catch (e) {} }
 
 /* Oyunlar buraya kendini yazar: {open, choose, layout} */
@@ -63,6 +63,7 @@ function flash(el, cls) {
 /* ---------- Pencereler ---------- */
 let dlgOpen = false;
 function dialog(title, text, btns) {
+  $('toast').classList.remove('on');
   const box = $('box'); box.innerHTML = '';
   const h = document.createElement('h2'); h.textContent = title; box.appendChild(h);
   if (text instanceof Node) box.appendChild(text);
@@ -77,28 +78,50 @@ function dialog(title, text, btns) {
   box.appendChild(wrap); $('dlg').classList.add('on'); dlgOpen = true;
   wrap.firstChild?.focus({preventScroll: true}); box.scrollTop = 0;
 }
-function closeDlg() { $('dlg').classList.remove('on'); dlgOpen = false; }
-/* list: [{t: ad, k: istatistik anahtarı, f: başlat}]; restart: oyunu baştan başlatan işlev */
+function closeDlg() { document.querySelectorAll('.cf').forEach(c => c.remove()); $('dlg').classList.remove('on'); dlgOpen = false; }
+/* list: [{t: ad, k: istatistik anahtarı ya da s: açıklama, f: başlat}]; restart: oyunu baştan başlatan işlev */
 function levelDialog(id, text, list, restart) {
   const b = list.map((o, i) => {
     const st = S.stats[o.k];
-    return {t: o.t, s: st?.won ? `${st.won} kez bitirdin · en iyi ${fmt(st.best)}` : 'Henüz bitirmedin', c: i ? '' : 'pri',
+    return {t: o.t, s: o.s || (st?.won ? `${st.won} kez bitirdin · en iyi ${fmt(st.best)}` : 'Henüz bitirmedin'), c: i ? '' : 'pri',
       f: () => { closeDlg(); show(id, true); o.f(); }};
   });
   if (active(id) && restart) b.push({t: 'Bu oyunu baştan başlat', f: () => { closeDlg(); restart(); }});
   b.push(active(id) ? {t: 'Vazgeç', f: closeDlg} : {t: 'Menüye dön', f: () => { closeDlg(); show('menu'); }});
   dialog('Hangi oyun?', text, b);
 }
-/* Oyun bitti: istatistik, kutlama, pencere */
-function finish(id, statKey, text) {
+/* Oyun bitti: istatistik, kutlama, pencere. statKey boşsa istatistik tutmaz; next: ilk düğme */
+function finish(id, statKey, text, next) {
   const m = S[id]; m.done = true;
-  const st = S.stats[statKey] ||= {won: 0, best: 0};
+  const st = statKey ? S.stats[statKey] ||= {won: 0, best: 0} : {won: 0, best: 0};
   st.won++; const rec = !st.best || m.t < st.best; if (rec) st.best = m.t;
   save(); sfx.win(); confetti();
   setTimeout(() => S[id] === m && S.screen === id && !dlgOpen && dialog('Tebrikler!', `${text} Süre: ${fmt(m.t)}${rec && st.won > 1 ? ' — yeni rekor!' : ''}`, [
-    {t: 'Yeni oyun', c: 'pri', f: () => GAMES[id].choose()},
+    next || {t: 'Yeni oyun', c: 'pri', f: () => GAMES[id].choose()},
     {t: 'Menüye dön', f: () => { closeDlg(); show('menu'); }}
   ]), 500);
+}
+
+/* ---------- Bölüm yolculuğu ----------
+   S.yol[id] = bitirilen bölümlerin yıldızları, sırayla. Dizinin boyu kadar bölüm bitmiştir. */
+const yolNext = (id, total) => Math.min(S.yol[id].length + 1, total);
+const yolText = (id, total) => `${S.yol[id].length} / ${total} bitti · ${S.yol[id].reduce((a, b) => a + b, 0)} yıldız`;
+/* Süre değil yalnız yardım sayılır: ipucu ve karıştırma */
+function yolWin(id, n, help = 0, total, play, text) {
+  const st = help < 3 ? 3 : help < 7 ? 2 : 1, a = S.yol[id];
+  a[n - 1] = Math.max(a[n - 1] || 0, st);
+  finish(id, null, `${'★'.repeat(st)}${'☆'.repeat(3 - st)} Bölüm ${n} tamam! ${n === total ? 'Son bölümü de bitirdin, yolculuk tamamlandı!' : text}`,
+    n < total ? {t: `Sıradaki: Bölüm ${n + 1}`, c: 'pri', f: () => { closeDlg(); play(n + 1); }} : null);
+}
+function yolMap(id, total, play, art) {
+  const el = document.createElement('div'), open = yolNext(id, total); el.className = 'yol';
+  el.innerHTML = Array.from({length: total}, (_, i) => {
+    const n = i + 1, st = S.yol[id][i] || 0;
+    return `<button data-n="${n}" class="${n === open && !st ? 'now' : ''}" ${n > open ? 'disabled' : ''} aria-label="Bölüm ${n}${n > open ? ', kilitli' : `, ${st} yıldız`}"><b>${n}</b>${art ? art(n) : ''}<span>${n > open ? 'Kilitli' : st ? '★'.repeat(st) + '☆'.repeat(3 - st) : 'Oyna'}</span></button>`;
+  }).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) { closeDlg(); play(+b.dataset.n); } };
+  dialog('Bölümler', el, [active(id) ? {t: 'Vazgeç', f: closeDlg} : {t: 'Geri', f: () => GAMES[id].choose()}]);
+  const now = el.querySelector(`[data-n="${open}"]`); el.scrollTop = now.offsetTop - el.clientHeight / 2 + now.offsetHeight / 2;
 }
 function confetti() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

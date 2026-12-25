@@ -84,8 +84,30 @@ const LAYOUTS = {
     [0, 2, ['.#####.', '.#####.', '.#####.', '.#####.', '.#####.', '.#####.']],
     [0, 2, ['..###..', '..###..', '..###..', '..###..', '..###..', '..###..']],
     [1, 6, ['..##..', '..##..']]
-  ]}
+  ]},
+  /* Bölüm yolculuğunun şekilleri */
+  sehpa: {name: 'Sehpa', layers: [[0, 0, ['#####', '#####', '#####', '#####']], [0, 2, ['.###.', '.###.']]]},
+  kule: {name: 'Kule', layers: [[0, 0, ['..#..', '.###.', '.###.', '.###.', '#####', '#####']], [0, 2, ['..#..', '..#..', '..#..', '.###.', '.###.']], [0, 8, ['..#..']]]},
+  kayik: {name: 'Kayık', layers: [[0, 0, ['...#...', '...##..', '...###.', '...#...', '#######', '.#####.', '..###..']], [0, 4, ['...##..', '...#...', '.#####.', '..###..']], [0, 8, ['..###..']]]},
+  kalp: {name: 'Kalp', layers: [[0, 0, ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...']], [0, 2, ['.##.##.', '.#####.', '..###..', '...#...']], [0, 4, ['..###..', '...#...']]]},
+  elmas: {name: 'Elmas', layers: [[0, 0, ['...#...', '..###..', '.#####.', '#######', '.#####.', '..###..', '...#...']], [0, 2, ['...#...', '..###..', '.#####.', '..###..', '...#...']], [0, 4, ['...#...', '..###..', '...#...']], [0, 6, ['...#...']]]},
+  cicek: {name: 'Çiçek', layers: [[0, 0, ['..###..', '.#####.', '##.#.##', '#######', '##.#.##', '.#####.', '..###..']], [0, 0, ['...#...', '..#.#..', '.#.#.#.', '..###..', '.#.#.#.', '..#.#..', '...#...']], [0, 6, ['..#.#..']]]},
+  balik: {name: 'Balık', layers: [[0, 0, ['...##..', '#.####.', '#######', '#######', '#.####.', '...##..']], [0, 2, ['..####.', '.#####.', '.#####.', '..####.']], [0, 4, ['..###..', '..###..']]]},
+  kopru: {name: 'Köprü', layers: [[0, 0, ['#######', '#######', '##.#.##', '##...##', '##...##']], [0, 0, ['.#####.', '#######', '#.....#', '#.....#']], [0, 0, ['..###..', '.#####.']], [0, 2, ['...#...']]]},
+  cinar: {name: 'Çınar', layers: [[0, 0, ['...#...', '#.###.#', '#######', '.#####.', '#######', '..###..', '...#...', '...#...']], [0, 2, ['...#...', '.#####.', '..###..', '.#####.', '...#...']], [0, 4, ['..###..', '...#...', '..###..']]]},
+  ev: {name: 'Ev', layers: [[0, 0, ['...#...', '..###..', '.#####.', '#######', '.#####.', '.##.##.', '.##.##.']], [0, 2, ['...#...', '..###..', '.#####.', '.#####.', '.#...#.', '.#...#.']], [0, 4, ['...#...', '..###..', '..###..']]]},
+  merdiven: {name: 'Merdiven', layers: [[0, 0, ['##.....', '####...', '######.', '#######', '.######', '...####', '.....##']], [0, 2, ['.##....', '.####..', '.#####.', '..####.', '....##.']], [0, 4, ['..##...', '..###..', '...##..']], [0, 6, ['...#...']]]},
+  kale: {name: 'Kale', layers: [[0, 0, ['#.#.#.#', '#######', '#######', '##...##', '##...##', '##...##', '#######']], [0, 2, ['#######', '.#####.', '#.....#', '#.....#', '#.....#', '#######']], [0, 2, ['#.#.#.#']]]},
+  kelebek: {name: 'Kelebek', layers: [[0, 0, ['##...##', '###.###', '#######', '.#####.', '#######', '###.###', '##...##']], [0, 0, ['.#...#.', '.##.##.', '.##.##.', '..###..', '.##.##.', '.##.##.', '.#...#.']], [0, 4, ['..#.#..', '...#...', '..#.#..']], [0, 6, ['...#...']]]},
+  piramit: {name: 'Piramit', layers: [[0, 0, ['#######', '#######', '#######', '#######', '#######', '#######', '#######']], [0, 2, ['.#####.', '.#####.', '.#####.', '.#####.', '.#####.']], [0, 4, ['..###..', '..###..', '..###..']], [0, 6, ['...#...']]]}
 };
+/* 48 bölüm: 16 şekil üç turda. Tur ilerledikçe taş çeşidi artar, eşini bulmak zorlaşır */
+const TUR = ['sehpa', 'kule', 'kayik', 'kolay', 'kalp', 'elmas', 'cicek', 'balik', 'kopru', 'cinar', 'ev', 'merdiven', 'kale', 'kelebek', 'orta', 'piramit'];
+const BOLUM = 48;
+function level(n) {
+  const tur = Math.floor((n - 1) / 16), lvl = n === BOLUM ? 'zor' : TUR[(n - 1) % 16], pairs = positions(LAYOUTS[lvl]).length / 2;
+  return {lvl, kinds: Math.min(36, Math.ceil(pairs / [2.6, 1.7, 1][tur]))};
+}
 function positions(L) {
   const p = [];
   L.layers.forEach(([dx, dy, rows], z) => rows.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === '#') p.push({x: dx + c * 2, y: dy + r * 2, z}); })));
@@ -102,6 +124,11 @@ function neighbours(P) {
     });
     return {up, l, r};
   });
+}
+/* kinds verilirse yalnız o kadar çeşit taş, need tane eş olana dek sırayla tekrarlanır */
+function fewPairs(kinds, need) {
+  const all = allPairs(), ks = shuffle([...new Set(all.map(p => key(p[0])))]).slice(0, kinds);
+  return Array.from({length: need}, (_, i) => { const o = all.filter(p => key(p[0]) === ks[i % ks.length]); return o[rnd(o.length)].slice(); });
 }
 function allPairs() {
   const faces = [];
@@ -134,13 +161,13 @@ function solveOrder(ids) {
   return null;
 }
 
-function newGame(lvl) {
+function newGame(lvl, j) {
   P = positions(LAYOUTS[lvl]); N = neighbours(P);
   const order = solveOrder(P.map((_, i) => i));
-  const pairs = shuffle(allPairs()).slice(0, P.length / 2);
+  const pairs = j ? shuffle(fewPairs(level(j).kinds, P.length / 2)) : shuffle(allPairs()).slice(0, P.length / 2);
   const F = new Array(P.length);
   order.forEach(([a, b], k) => { const pr = shuffle(pairs[k].slice()); F[a] = pr[0]; F[b] = pr[1]; });
-  S.mj = {lvl, F, al: P.map(() => 1), h: [], t: 0, done: false};
+  S.mj = {lvl, j, help: 0, F, al: P.map(() => 1), h: [], t: 0, done: false};
   sel = -1; render(); save();
 }
 
@@ -183,7 +210,7 @@ function update() {
     el.classList.toggle('sel', i === sel);
   });
   const n = al.reduce((a, b) => a + b, 0);
-  $('mj-sub').textContent = n ? `${n} taş kaldı` : 'Bitti!';
+  $('mj-sub').textContent = !n ? 'Bitti!' : m.j ? `Bölüm ${m.j} · ${n} taş` : `${n} taş kaldı`;
   $('mj-undo').disabled = !m.h.length || m.done;
   $('mj-hint').disabled = $('mj-shuf').disabled = m.done;
 }
@@ -205,9 +232,12 @@ board.addEventListener('click', e => {
     afterMove();
   } else { sel = i; sfx.pick(); update(); }
 });
+function done(m) {
+  if (m.j) yolWin('mj', m.j, m.help, BOLUM, play, 'Masayı temizledin.'); else finish('mj', m.lvl, 'Masayı temizledin.');
+}
 function afterMove() {
   const m = S.mj;
-  if (!m.al.some(Boolean)) { finish('mj', m.lvl, 'Masayı temizledin.'); update(); return; }
+  if (!m.al.some(Boolean)) { done(m); update(); return; }
   if (!findPair()) setTimeout(() => S.mj === m && S.screen === 'mj' && !dlgOpen && !findPair() && dialog('Hamle kalmadı', 'Eşleşen serbest taş yok. Taşları karıştıralım mı?', [
     {t: 'Karıştır', c: 'pri', f: () => { closeDlg(); doShuffle(); }},
     ...(m.h.length ? [{t: 'Son hamleyi geri al', f: () => { closeDlg(); doUndo(); }}] : [])
@@ -235,6 +265,7 @@ function doShuffle() {
   const m = S.mj, ids = m.al.map((a, i) => a ? i : -1).filter(i => i >= 0);
   if (ids.length < 2) return;
   m.h.push({s: m.F, a: m.al});
+  m.help = (m.help || 0) + 1;
   redeal(m, ids.map(i => m.F[i]), ids);
   sel = -1; render(); save();
   toast('Taşlar karıştırıldı');
@@ -258,10 +289,27 @@ $('mj-shuf').onclick = doShuffle;
 $('mj-hint').onclick = () => {
   const p = findPair();
   if (!p) { toast('Eşleşen taş yok, Karıştır’a dokun'); return; }
+  S.mj.help = (S.mj.help || 0) + 1;
   sel = -1; update(); p.forEach(i => flash(board.children[i], 'hint'));
 };
-const mjChoose = () => levelDialog('mj', 'Kolay ile başlamak iyi olur. Taşlar büyük olur.', Object.entries(LAYOUTS).map(([id, L]) =>
-  ({t: `${L.name} · ${positions(L).length} taş`, k: id, f: () => newGame(id)})));
+const play = n => newGame(level(n).lvl, n);
+/* Bölüm düğmesindeki küçük şekil: kat arttıkça açılan kareler */
+function mini(n) {
+  const L = positions(LAYOUTS[level(n).lvl]), w = Math.max(...L.map(p => p.x)) + 2, h = Math.max(...L.map(p => p.y)) + 2;
+  return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${L.map(p => `<rect x="${p.x + .1}" y="${p.y + .1}" width="1.8" height="1.8" rx=".4" fill="${['#17804a', '#e0a52e', '#c8312b', '#7a1f5c', '#1b2a5c'][p.z]}"/>`).join('')}</svg>`;
+}
+const map = () => yolMap('mj', BOLUM, play, mini);
+const serbest = () => levelDialog('mj', 'Kolay ile başlamak iyi olur. Taşlar büyük olur.', ['kolay', 'orta', 'zor'].map(id =>
+  ({t: `${LAYOUTS[id].name} · ${positions(LAYOUTS[id]).length} taş`, k: id, f: () => newGame(id)})));
+function restart() {
+  const m = S.mj;
+  while (m.h.length) { const b = m.h.pop(); if (b.s) { m.F = b.s; if (b.a) m.al = b.a; } else m.al[b[0]] = m.al[b[1]] = 1; }
+  m.help = 0; m.t = 0; sel = -1; render(); save();
+}
+const mjChoose = () => { const n = yolNext('mj', BOLUM); levelDialog('mj', 'Bölümleri sırayla geçebilir ya da serbest oynayabilirsin.', [
+  {t: `Bölüm ${n} · ${LAYOUTS[level(n).lvl].name}`, s: 'Yolculuğa devam et', f: () => play(n)},
+  {t: 'Bütün bölümler', s: yolText('mj', BOLUM), f: map},
+  {t: 'Serbest oyun', s: 'Kolay, orta, zor', f: serbest}], restart); };
 $('mj-newg').onclick = mjChoose;
-GAMES.mj = {open: loadGame, choose: mjChoose, layout};
+GAMES.mj = {open: loadGame, choose: mjChoose, layout, yol: BOLUM};
 }
