@@ -14,8 +14,44 @@
   for (const k in nums) s += `<text x="${45 + (k % 3) * 36.7 + 18.3}" y="${10 + Math.floor(k / 3) * 36.7 + 27}" text-anchor="middle" font-size="24" font-weight="900" fill="${k === '4' ? RED : NAVY}" font-family="Nunito,sans-serif">${nums[k]}</text>`;
   $('artSud').innerHTML = s + '<path d="M81.700 10v110M118.300 10v110M45 46.700h110M45 83.300h110" stroke="#1b2a5c" stroke-width="2"/><rect x="45" y="10" width="110" height="110" rx="6" fill="none" stroke="#1b2a5c" stroke-width="3"/>';
 
+  /* ---------- Ayarlar ve istatistikler ----------
+     Menü pencereleri geçmişe bir adım ekler; geri tuşu ve Kapat ikisi de history.back() ile kapatır */
+  const FONTS = [['Normal', 1], ['Büyük', 1.15], ['Çok büyük', 1.3]];
+  const applyFont = () => document.documentElement.style.setProperty('--fs', (FONTS[S.font] || FONTS[0])[1]);
+  const menuDialog = (...a) => { if (!history.state?.dlg) history.pushState({dlg: 1}, ''); dialog(...a); };
+  const close = {t: 'Kapat', f: () => history.back()};
+  function settings(focus) {
+    const set = (i, fn) => () => { fn(); save(); settings(i); };
+    menuDialog('Ayarlar', 'Değiştirmek için üstüne dokun.', [
+      {t: 'Yazı boyutu', s: (FONTS[S.font] || FONTS[0])[0], f: set(0, () => { S.font = ((S.font || 0) + 1) % FONTS.length; applyFont(); })},
+      {t: 'Ses', s: S.sound ? 'Açık' : 'Kapalı', f: set(1, () => { S.sound = !S.sound; sndLabel(); sfx.pick(); })},
+      {t: 'Sudoku’da yanlışlar', s: S.sudErr ? 'Kırmızı gösteriliyor' : 'Gösterilmiyor', f: set(2, () => { S.sudErr = !S.sudErr; })},
+      {...close, c: 'pri'}]);
+    if (focus !== undefined) $('box').querySelectorAll('button')[focus].focus();
+  }
+  const STATS = [
+    ['Mahjong', {kolay: 'Kolay', orta: 'Orta', zor: 'Zor'}], ['Solitaire', {sol1: '1 kart', sol3: '3 kart'}],
+    ['Sudoku', {sudkolay: 'Kolay', sudorta: 'Orta', sudzor: 'Zor'}], ['Spider', {spi1: '1 takım', spi2: '2 takım', spi4: '4 takım'}]];
+  function stats() {
+    const el = document.createElement('div'), any = Object.values(S.stats).some(x => x.won); el.className = 'st';
+    el.innerHTML = STATS.map(([g, ks]) => `<h3>${g}</h3>` + Object.entries(ks).map(([k, n]) => {
+      const st = S.stats[k]; return `<div><span>${n}</span><span>${st?.won ? `${st.won} kez · en iyi ${fmt(st.best)}` : 'Henüz bitmedi'}</span></div>`;
+    }).join('')).join('');
+    menuDialog('İstatistikler', el, [{...close, c: 'pri'}, any && {t: 'Hepsini sıfırla', f: () => menuDialog('Emin misin?', 'Bitirme sayıları ve en iyi süreler silinecek. Yarım kalan oyunlar durur.', [
+      {t: 'Hayır, kalsın', c: 'pri', f: stats}, {t: 'Evet, sıfırla', f: () => { S.stats = {}; save(); stats(); }}])}]);
+  }
+  $('settings').onclick = () => settings(); $('stats').onclick = stats;
+
+  /* ---------- Kurulum ---------- */
+  let prompt = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; $('install').hidden = false; });
+  addEventListener('appinstalled', () => { $('install').hidden = true; });
+  $('install').onclick = () => { $('install').hidden = true; prompt?.prompt(); prompt = null; };
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+
   document.querySelectorAll('[data-game]').forEach(b => b.onclick = () => enter(b.dataset.game));
   try { const s = upgrade(JSON.parse(localStorage.getItem('oyunodasi'))); if (s) Object.assign(S, s); } catch (e) {}
-  sndLabel();
+  sndLabel(); applyFont();
+  if (history.state?.dlg) history.back();
   show(active(S.screen) ? S.screen : 'menu');
 }

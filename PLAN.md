@@ -40,4 +40,5 @@ Her aşamanın sonunda telefonda denenip taş/kart boyutu ve renkler birlikte de
 - [x] Aşama 2: Solitaire (1 ve 3 kart); her yeni oyun bitirilebilir bir dağıtım olarak aranır
 - [x] Aşama 3: Sudoku (tek çözümlü, 3 seviye) ve Spider (1, 2, 4 takım; 4 takımda dağıtım rastgele)
 - [ ] Dört oyunu gerçek telefonda denemek
-- [ ] Aşama 4
+- [x] Aşama 4: Ayarlar (yazı boyutu, ses, Sudoku hataları), istatistikler, PWA (internetsiz çalışma, ana ekrana ekleme)
+- [ ] GitHub Pages yayını: depo gizli; ücretsiz hesapta önce herkese açık yapılması gerekiyor

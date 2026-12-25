@@ -7,7 +7,7 @@ const fmt = s => `${Math.floor(s / 60)} dk ${s % 60} sn`;
 /* ---------- Kayıt ----------
    Her oyunun durumu S[id] altında; ortak alanlar: h (geri al), t (saniye), done. */
 const SAVE_V = 2;
-const S = {v: SAVE_V, screen: 'menu', sound: true, sudErr: true, stats: {}, mj: null, sol: null, sud: null, spi: null};
+const S = {v: SAVE_V, screen: 'menu', sound: true, sudErr: true, font: 0, stats: {}, mj: null, sol: null, sud: null, spi: null};
 function save() { try { localStorage.setItem('oyunodasi', JSON.stringify(S)); } catch (e) {} }
 
 /* Oyunlar buraya kendini yazar: {open, choose, layout} */
@@ -65,7 +65,8 @@ let dlgOpen = false;
 function dialog(title, text, btns) {
   const box = $('box'); box.innerHTML = '';
   const h = document.createElement('h2'); h.textContent = title; box.appendChild(h);
-  if (text) { const p = document.createElement('p'); p.textContent = text; box.appendChild(p); }
+  if (text instanceof Node) box.appendChild(text);
+  else if (text) { const p = document.createElement('p'); p.textContent = text; box.appendChild(p); }
   const wrap = document.createElement('div'); wrap.className = 'btns';
   btns.filter(Boolean).forEach(b => {
     const el = document.createElement('button'); if (b.c) el.className = b.c;
@@ -74,7 +75,7 @@ function dialog(title, text, btns) {
     el.onclick = b.f; wrap.appendChild(el);
   });
   box.appendChild(wrap); $('dlg').classList.add('on'); dlgOpen = true;
-  wrap.firstChild?.focus();
+  wrap.firstChild?.focus({preventScroll: true}); box.scrollTop = 0;
 }
 function closeDlg() { $('dlg').classList.remove('on'); dlgOpen = false; }
 /* list: [{t: ad, k: istatistik anahtarı, f: başlat}]; restart: oyunu baştan başlatan işlev */
@@ -126,7 +127,8 @@ function show(scr, fresh) {
 function enter(id) { if (active(id)) show(id); else { show(id, true); GAMES[id].choose(); } }
 addEventListener('popstate', () => {
   const id = history.state?.game;
-  if (!id) { if (S.screen !== 'menu') { closeDlg(); show('menu'); } }
+  if (history.state?.dlg) { if (!dlgOpen) history.back(); return; }
+  if (!id) { if (S.screen !== 'menu') { closeDlg(); show('menu'); } else closeDlg(); }
   else if (S.screen === 'menu') { if (active(id)) show(id); else history.back(); }
 });
 function menuText() {
@@ -139,7 +141,7 @@ function menuText() {
   });
 }
 addEventListener('resize', () => GAMES[S.screen]?.layout());
-addEventListener('keydown', e => { if (e.key === 'Escape' && dlgOpen && active(S.screen)) closeDlg(); });
+addEventListener('keydown', e => { if (e.key !== 'Escape' || !dlgOpen) return; if (S.screen === 'menu') history.back(); else if (active(S.screen)) closeDlg(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 setInterval(() => {
   if (!active(S.screen) || dlgOpen || document.hidden) return;
