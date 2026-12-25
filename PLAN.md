@@ -1,0 +1,40 @@
+# Oyun odası: plan
+
+## Amaç
+Mahjong (Vita Mahjong tarzı) ve Solitaire seven, yaşça büyük bir oyuncu için Android telefonunda çalışan tek bir uygulama. Arayüz tamamen Türkçe, reklam yok, internet gerekmiyor.
+
+## Oyunlar
+| # | Oyun | Ayrıntı |
+|---|------|---------|
+| 1 | Mahjong eşleştirme | Kolay (36), Orta (72), Zor (144 taş). Taş çizimleri özgün SVG. Dağıtım her zaman çözülebilir (ters kurulum yöntemi). |
+| 2 | Solitaire (Klondike) | 1 veya 3 kart çekme. Karta dokununca uygun yere kendisi gider, sürükleme zorunlu değil. |
+| 3 | Sudoku | Kolay, orta, zor. Büyük rakam düğmeleri, isteğe bağlı hata gösterme, not modu. |
+| 4 | Spider Solitaire | 1, 2 ve 4 renk. Varsayılan 1 renk. |
+
+## Ortak ilkeler
+- Büyük taşlar, kartlar ve yazılar; dokunma alanları en az 48 px
+- Sınırsız Geri al ve İpucu, Mahjong'da Karıştır
+- Süre baskısı yok, süre yalnızca oyun sonunda gösterilir
+- Otomatik kayıt (localStorage), kaldığı yerden devam
+- Ses açılıp kapatılabilir, kazanınca küçük bir kutlama
+- Basit istatistik: kaç kez bitirildi, en iyi süre
+- Belli bir ticari oyunun görünümünü kopyalamıyoruz, oynanış türü aynı
+
+## Teknik
+- Düz HTML/CSS/JS, derleme adımı yok
+- PWA: manifest.json + service worker ile çevrimdışı çalışma ve "Ana ekrana ekle"
+- Yayın: GitHub Pages (ücretsiz). İstenirse sonra APK (Capacitor veya TWA)
+
+## Aşamalar
+1. **Ana menü ve Mahjong** — taslak hazır (`index.html`), henüz telefonda denenmedi
+2. Solitaire
+3. Sudoku ve Spider Solitaire
+4. Ayarlar (yazı boyutu, ses), istatistikler, PWA kurulumu, GitHub Pages yayını
+
+Her aşamanın sonunda telefonda denenip taş/kart boyutu ve renkler birlikte değerlendirilir.
+
+## Durum
+- [x] Plan
+- [~] Aşama 1: Mahjong taslağı yazıldı; test edilmedi, oyunlar tek dosyada (`index.html`)
+- [ ] Aşama 1'i telefonda denemek, gerekirse dosyaları ayırmak (`js/`, `css/`)
+- [ ] Aşama 2–4
