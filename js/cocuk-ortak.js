@@ -6,7 +6,7 @@ const karistir = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i
 
 const TUR_SAYISI = 5;
 const S = {v: 1, ses: true, konus: true, sure: 15, gun: {d: '', sn: 0, ek: 0}, lv: {bul: 1, blok: 1, besle: 1, koro: 1, akv: 1}, iyi: {bul: 0, blok: 0, besle: 0, koro: 0, akv: 0}, set: {bul: 0, blok: 0, besle: 0, koro: 0, akv: 0}, tank: []};
-/* Oyunlar buraya kendini yazar: {ad, max, kur(seviye), dur?, yerles?, tekrar?, kutla?} */
+/* Oyunlar buraya kendini yazar: {ad, max, kur(seviye), dur?, yerles?, tekrar?, ara?(devam), kutla?} */
 const OYUN = {};
 
 /* Seviye çocuğa göre kayar: üst üste iki temiz tur yükseltir, çok yanlış bir tur düşürür */
@@ -158,7 +158,9 @@ function turBitti(hata, metin) {
   ses.tur(); kabarcik(); soyle(metin || sec(['Harika!', 'Süper buldun!', 'Çok dikkatlisin!', 'Aferin!'])); kaydet();
   sonra(2300, () => {
     OYUN[aktif].dur?.();
-    if (turNo >= TUR_SAYISI) setBitti(); else if (sureDoldu()) uyku(); else turKur();
+    const devam = () => { if (turNo >= TUR_SAYISI) setBitti(); else if (sureDoldu()) uyku(); else turKur(); };
+    /* Set sonu ekranı kendi kutlamasını gösterir; süre dolduysa o ekran çıkmaz, ara gösterilir */
+    if (OYUN[aktif].ara && (turNo < TUR_SAYISI || sureDoldu())) OYUN[aktif].ara(devam); else devam();
   });
 }
 function setBitti() {
