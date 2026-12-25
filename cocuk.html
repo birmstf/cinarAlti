@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercan Koyu</title>
+<meta name="description" content="Küçükler için köpek balıklı, bloklu dikkat oyunları. Reklamsız, internetsiz çalışır.">
+<meta name="theme-color" content="#7fd6e4">
+<link rel="manifest" href="cocuk.json">
+<link rel="icon" href="icons/cocuk.svg">
+<link rel="stylesheet" href="css/cocuk.css">
+</head>
+<body>
+<section id="menu" class="scr on">
+  <header><h1>Mercan Koyu</h1><div id="maskot" aria-hidden="true"></div></header>
+  <div class="kartlar">
+    <button class="kart" data-oyun="bul"><span class="res" id="resBul"></span><b>Aynısını Bul</b></button>
+    <button class="kart" data-oyun="blok"><span class="res" id="resBlok"></span><b>Blok Ustası</b></button>
+    <button class="kart" data-oyun="besle"><span class="res" id="resBesle"></span><b>Aç Köpek Balığı</b></button>
+  </div>
+  <button id="buyukAc" class="buyukdgm">Büyükler için</button>
+</section>
+<section id="oyun" class="scr">
+  <div class="ust">
+    <button class="yuv" id="ev" aria-label="Oyunlara dön"><svg viewBox="0 0 24 24"><path d="M3 11.500 12 4l9 7.500M6 10v10h12V10" /></svg></button>
+    <div id="turlar" role="img"></div>
+    <button class="yuv" id="tekrar" aria-label="Ne yapacağımı söyle"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button>
+  </div>
+  <div id="alan"></div>
+</section>
+<section id="perde" class="scr"></section>
+<section id="buyuk" class="scr"></section>
+
+<!-- Klasik script; sıra önemli. Çınaraltı'nın js/core.js dosyası burada kullanılmaz: kayıtlar ayrı kalsın -->
+<script src="js/cocuk-ortak.js"></script>
+<script src="js/cocuk-bul.js"></script>
+<script src="js/cocuk-blok.js"></script>
+<script src="js/cocuk-besle.js"></script>
+<script src="js/cocuk-menu.js"></script>
+</body>
+</html>

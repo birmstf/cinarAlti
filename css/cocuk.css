@@ -1,0 +1,147 @@
+/* Mercan Koyu: çocuk sayfası */
+@font-face{font-family:Nunito;font-weight:700 900;font-display:swap;src:url(../fonts/nunito-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
+@font-face{font-family:Nunito;font-weight:700 900;font-display:swap;src:url(../fonts/nunito-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2212}
+:root{color-scheme:light;--koyu:#12324a;--kum:#f7dfa9;--mercan:#ec5146;--sari:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(#a8e6ee,#5cc3d8 55%,#2f9fc0);color:var(--koyu);font:700 18px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:4px solid var(--koyu);outline-offset:3px}
+svg{display:block;width:100%;height:100%;overflow:visible}
+.scr{position:fixed;inset:0;display:none;flex-direction:column}
+.scr.on{display:flex}
+h1,h2{font-weight:900;line-height:1.05;margin:0}
+
+/* Açılış: kumsala inen deniz */
+#menu{overflow-y:auto;align-items:center;padding:18px 16px 16px;gap:16px;background:linear-gradient(transparent 82%,var(--kum) 82.200%)}
+#menu header{display:flex;align-items:center;gap:10px;width:100%;max-width:900px;justify-content:space-between}
+h1{font-size:clamp(34px,10vw,54px)}
+#maskot{width:clamp(104px,30vw,160px);flex:none;animation:suz 4s ease-in-out infinite}
+.kartlar{flex:1;display:grid;grid-auto-rows:minmax(132px,1fr);gap:16px;width:100%;max-width:900px}
+.kart{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:30px;padding:12px 14px 14px;border:4px solid var(--koyu);box-shadow:0 7px 0 var(--koyu);background:#dff6fa;overflow:hidden}
+.kart:nth-child(2){background:var(--sari)}
+.kart:nth-child(3){background:#ffb3a0}
+.kart:active,.iki button:active{transform:translateY(5px);box-shadow:0 2px 0 var(--koyu)}
+.res{flex:1;min-height:0;width:100%;position:relative}
+.res svg{position:absolute;inset:0}
+.kart b{font-size:26px;font-weight:900;line-height:1.1}
+.buyukdgm{min-height:48px;padding:0 18px;font-size:18px;font-weight:800}
+
+/* Oyun çerçevesi */
+.ust{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px}
+.yuv{width:60px;height:60px;flex:none;border-radius:50%;background:#fff;border:3px solid var(--koyu);padding:11px}
+.yuv svg{fill:none;stroke:var(--koyu);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#turlar{display:flex;gap:8px}
+#turlar i{width:26px;height:26px;border-radius:50%;border:3px solid var(--koyu);background:rgba(255,255,255,.4)}
+#turlar .simdi{background:#fff;transform:scale(1.200)}
+#turlar .dolu{background:var(--sari)}
+#turlar .yeni{animation:zipla .6s}
+#alan{flex:1;min-height:0;display:flex;flex-direction:column}
+.say{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.say i{width:22px;height:22px;border-radius:50%;border:3px solid var(--koyu);background:#fff}
+.say .dolu{background:#45b864;animation:zipla .4s}
+
+/* Aynısını Bul */
+.ornek{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 10px 8px;padding:6px 16px;background:#fff;border:4px solid var(--koyu);border-radius:24px}
+.ornek svg{width:132px;height:96px;flex:none}
+.deniz{flex:1;min-height:0;display:grid;gap:0;margin:0 6px 8px;padding:6px}
+.bk{position:relative;padding:4px}
+.bk span{display:block;width:100%;height:100%;transform:rotate(var(--d));animation:suz 3.500s ease-in-out infinite;animation-delay:var(--g)}
+.bk.tamam::before{content:"";position:absolute;inset:0;margin:auto;height:100%;max-height:100%;aspect-ratio:1;max-width:100%;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 6px #45b864;animation:zipla .4s}
+
+/* Blok Ustası */
+.a-blok{align-items:center;justify-content:space-between;gap:8px;padding:0 10px 10px}
+.pano{padding:14px 20px 10px;background:#fff;border:4px solid var(--koyu);border-radius:20px}
+#model,#kurma{position:relative}
+.zemin{padding:12px 6px 0;border-bottom:14px solid #3fae5a;border-radius:0 0 8px 8px}
+#kurma{background:radial-gradient(circle at center,rgba(18,50,74,.3) 0 3px,transparent 3.500px) 0 0/var(--h) var(--h),rgba(255,255,255,.4);border-radius:6px 6px 0 0}
+.blk{position:absolute;pointer-events:none}
+.ucan{position:fixed;left:0;top:0;z-index:99;filter:drop-shadow(0 10px 8px rgba(18,50,74,.4))}
+.otur{animation:otur .2s ease-out}
+.bitti{animation:zipla .7s}
+.yer{position:absolute;border:4px dashed var(--koyu);border-radius:8px;pointer-events:none}
+.ipyer{animation:yan .7s infinite}
+#tepsi{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:6px;width:100%;min-height:116px;padding:6px;border-radius:20px;background:var(--kum);touch-action:none}
+#tepsi button{position:relative;min-width:54px;min-height:50px;padding:0 8px;display:flex;align-items:center;justify-content:center;border-radius:12px;touch-action:none}
+#tepsi .sec{background:#fff;box-shadow:0 0 0 4px var(--koyu)}
+#tepsi b{position:absolute;right:-2px;top:-2px;min-width:24px;height:24px;border-radius:12px;background:var(--koyu);color:#fff;font-size:16px;line-height:24px;text-align:center}
+#tepsi span{display:block;pointer-events:none}
+
+/* Aç Köpek Balığı */
+#su{flex:1;min-height:0;position:relative;overflow:hidden}
+.yuzen{position:absolute;left:0;top:0;width:var(--bw);height:calc(var(--bw)*.73);touch-action:none}
+.yuzen::before{content:"";position:absolute;inset:-8px}
+.yuzen span{display:block;height:100%;position:relative}
+.yuzen.sol svg{transform:scaleX(-1)}
+.yem{transition:transform .46s ease-in;z-index:5;pointer-events:none}
+.a-besle{position:relative}
+.dip{display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);align-items:center;gap:4px 10px;padding:8px 12px 12px;background:var(--kum)}
+#agiz{max-width:230px;justify-self:end;width:100%}
+.balon{background:#fff;border:4px solid var(--koyu);border-radius:28px;padding:8px 14px;max-width:170px;position:relative}
+.balon::before{content:"";position:absolute;left:-13px;top:50%;width:20px;height:20px;background:#fff;border:solid var(--koyu);border-width:0 0 4px 4px;transform:translateY(-50%) rotate(45deg)}
+.dip .say{grid-column:1/3}
+
+/* Bitiş ve uyku */
+#perde{align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.kutlama{width:min(74vw,46vh,380px);animation:suz 2.400s ease-in-out infinite}
+#perde h2{font-size:clamp(32px,9vw,48px)}
+#perde p{font-size:22px;margin:0}
+.iki{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.iki button{min-height:76px;min-width:136px;padding:0 22px;border-radius:24px;font-size:24px;font-weight:900;background:#fff;color:var(--koyu);border:4px solid var(--koyu);box-shadow:0 7px 0 var(--koyu)}
+#pTekrar{background:var(--sari)}
+.gece{background:linear-gradient(#17395c,#0e2238);color:#fff}
+.uyur{animation-duration:6s}
+
+/* Büyükler için */
+#buyuk{overflow-y:auto;padding:16px;background:#e9f5f7}
+.kutu{margin:auto;width:100%;max-width:460px;display:grid;gap:10px}
+.kutu h2{font-size:30px}.kutu h3{font-size:21px;font-weight:900;margin:8px 0 0}
+.kutu p{margin:0 0 4px}.kutu .not{font-size:16px;margin-top:6px}
+.siklar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.siklar button{min-height:64px;border-radius:16px;background:#fff;font-size:24px;font-weight:900}
+.sat,.sev{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;padding:6px 14px;border-radius:16px;background:#fff;text-align:left}
+.sat b{font-weight:900;text-align:right}
+.sev span{flex:1;line-height:1.200}.sev small{display:block;font-size:16px;color:#46657a}
+.sev b{min-width:44px;text-align:center}
+.sev button{width:48px;height:48px;border-radius:14px;background:#cfeaf0;font-size:26px;font-weight:900}
+.sev button:disabled{opacity:.4}
+.kapat{min-height:58px;border-radius:16px;background:var(--koyu);color:#fff;font-weight:900;font-size:20px}
+
+.kab{position:fixed;bottom:-50px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid #fff;pointer-events:none;z-index:90;animation:kab 2s ease-in forwards}
+.salla{animation:salla .4s!important}
+.ipucu{animation:ipucu .6s 3;z-index:40!important}
+.belir{animation:zipla .6s}
+.ham{animation:ham .3s 2}
+@keyframes suz{50%{translate:0 -5px}}
+@keyframes salla{25%{translate:-7px 0}75%{translate:7px 0}}
+@keyframes ipucu{50%{scale:1.250}}
+@keyframes zipla{40%{scale:1.250}}
+@keyframes ham{50%{scale:1.100 .9}}
+@keyframes otur{0%{translate:0 -10px}}
+@keyframes yan{50%{opacity:.15}}
+@keyframes kab{to{transform:translateY(-120vh)}}
+
+@media(prefers-reduced-motion:reduce){.kab{display:none}#maskot,.bk span,.kutlama{animation:none}}
+@media(orientation:landscape){.kartlar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(orientation:landscape) and (max-height:560px){
+  #menu{padding:8px 16px;gap:8px}
+  h1{font-size:34px}#maskot{width:84px}
+  .kart b{font-size:21px}
+  .kartlar{grid-auto-rows:minmax(130px,1fr)}
+  #oyun{flex-direction:row}
+  .ust{flex-direction:column;width:76px}
+  #turlar{flex-direction:column;gap:6px}
+  #turlar i{width:22px;height:22px}
+  .a-bul,.a-besle{flex-direction:row!important}
+  .ornek{flex-direction:column;margin:8px 0;width:150px}
+  .ornek svg{width:112px;height:82px}
+  .a-blok{flex-direction:row!important;padding:8px}
+  .pano{padding:12px 14px 8px}
+  #tepsi{width:auto;flex:0 1 26%;align-self:stretch}
+  .dip{order:-1;width:190px;grid-template-columns:1fr;align-content:center;justify-items:center}
+  .dip .say{grid-column:1}
+  .balon{order:-1;width:120px}
+  .balon::before{display:none}
+  #perde{gap:10px;padding:10px}.kutlama{width:min(40vh,240px)}
+  .iki button{min-height:60px}
+}

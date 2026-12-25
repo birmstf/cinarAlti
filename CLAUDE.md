@@ -12,3 +12,4 @@ Ayrıntılı plan ve durum için PLAN.md'yi oku; bir aşama bitince oradaki "Dur
 - Kayıt localStorage'da, `oyunodasi` anahtarı altında; yapıyı değiştirirsen eski kayıtlar yüklenmeye devam etsin (`v` alanıyla sürümle).
 - Mahjong dağıtımı her zaman çözülebilir olmalı (`solveOrder`: dolu masadan serbest çiftleri rastgele çıkararak sıra üret, yüzleri bu sıraya ata).
 - Belli bir ticari oyunun (ör. Vita Mahjong) çizimlerini veya görünümünü kopyalama; taşlar özgün SVG.
+- `cocuk.html` (Mercan Koyu) 5 yaş için ayrı sayfa: `js/cocuk-*.js`, `css/cocuk.css`, `cocuk.json`. `js/core.js`'yi orada yükleme (Çınaraltı kaydının üstüne yazar). Okuma gerektirme, yanlışta ceza verme; "Lego" adını kullanma (marka). Mantık `/* ---------- Ekran ---------- */` satırından önce durur.
