@@ -51,6 +51,7 @@ Her aşamanın sonunda telefonda denenip taş/kart boyutu ve renkler birlikte de
 5 yaşındaki bir çocuk için ayrı sayfa; köpek balığı ve blok temalı dikkat oyunları. Kaydı `cocukodasi` anahtarında, Çınaraltı'nınkinden ayrı.
 - Aynısını Bul (görsel tarama, 8 seviye), Blok Ustası (modele bakıp kurma, 6 seviye, 17 model), Aç Köpek Balığı (yalnız isteneni seçme, kendini tutma, 7 seviye)
 - Okuma gerekmez: örnek resim + telefonun Türkçe sesi. Kaybetmek yok. Seviye çocuğa göre kendiliğinden iner çıkar.
+- Aç Köpek Balığı: köpek balığı balığa yüzüp yer, şişer, geğirir; her turda başka koy ve kılık, set sonunda 10 saniyelik şölen (kural yok, seviyeye sayılmaz). Komiklik yalnız doğruya bağlı kalsın.
 - Bir set 5 tur. Günlük süre varsayılan 15 dakika; dolunca tur sonunda köpek balığı uyur. Ayarlar çarpma sorusunun arkasında.
 - [x] Üç oyun, günlük süre, büyükler için ayarlar; tarayıcıda 360 px ve yatayda denendi
 - [ ] Gerçek telefonda, çocukla denemek
