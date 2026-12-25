@@ -5,8 +5,8 @@ const sec = a => a[rnd(a.length)];
 const karistir = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 const TUR_SAYISI = 5;
-const S = {v: 1, ses: true, konus: true, sure: 15, gun: {d: '', sn: 0, ek: 0}, lv: {bul: 1, blok: 1, besle: 1}, iyi: {bul: 0, blok: 0, besle: 0}, set: {bul: 0, blok: 0, besle: 0}};
-/* Oyunlar buraya kendini yazar: {ad, max, kur(seviye), dur?, yerles?} */
+const S = {v: 1, ses: true, konus: true, sure: 15, gun: {d: '', sn: 0, ek: 0}, lv: {bul: 1, blok: 1, besle: 1, koro: 1, akv: 1}, iyi: {bul: 0, blok: 0, besle: 0, koro: 0, akv: 0}, set: {bul: 0, blok: 0, besle: 0, koro: 0, akv: 0}, tank: []};
+/* Oyunlar buraya kendini yazar: {ad, max, kur(seviye), dur?, yerles?, tekrar?, kutla?} */
 const OYUN = {};
 
 /* Seviye çocuğa göre kayar: üst üste iki temiz tur yükseltir, çok yanlış bir tur düşürür */
@@ -47,7 +47,9 @@ function hayvan({tur = 'kb', renk = 'mavi', desen = 'duz', aks = 'yok'}, ek = ''
        ${leke}<path d="M94 44Q99 45 102 41" fill="none" ${cizer}/><circle cx="86" cy="30" r="6.500" fill="#fff" ${cizer}/><circle cx="88" cy="30" r="3.200" fill="${KOYU}"/>`;
   return `<svg viewBox="-2 -17 124 90" aria-hidden="true">${govde}<g${kb ? '' : ' transform="translate(-6 2)"'}>${akslar[aks]}</g>${ek}</svg>`;
 }
-const BLOKRENK = {K: '#e5483d', M: '#3b86d6', S: '#ffcb2e', Y: '#3fae5a', T: '#f58634', B: '#fbfbf6', G: '#93a3ae', N: '#2b3a46'};
+/* Köpek balığının açık ağzı; `.acik` yalnız yerken ve şarkı söylerken görünür */
+const KBAGIZ = `<g class="acik"><path d="M80 41 118 22Q125 40 108 60Z" fill="#8e1f2b" ${cizer}/><path d="M80 41 108 60Q94 64 78 53Z" fill="#fff" ${cizer}/><path d="M89 37 93 44 98 32 103 40 108 27 113 35 118 22ZM88 46 93 42 96 52 101 46 104 57Z" fill="#fff"/></g>`;
+const BLOKRENK = {K: '#e5483d', M: '#3b86d6', S: '#ffcb2e', Y: '#3fae5a', T: '#f58634', B: '#fbfbf6', G: '#93a3ae', N: '#2b3a46', P: '#9b62d8'};
 /* w genişliğinde blok: birim 40x40, tepe çıkıntıları üstte 7 birim taşar */
 function blokSvg(w, k) {
   const f = BLOKRENK[k], W = w * 40; let s = '';
@@ -93,6 +95,27 @@ window.speechSynthesis?.getVoices();
 const sustur = () => window.speechSynthesis?.cancel();
 
 function salla(el, cls = 'salla') { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+/* Tepsiden sürükleme (Blok Ustası, Akvaryum). kur(i): uçan parçanın öğesi, birak(i, x, y): sol üst köşesi, tik(i): sürüklemeden dokunma.
+   Sürüklemeyi iptal eden işlevi döndürür. */
+function surukle(t, {kur, tik, birak}) {
+  let d = null; const iptal = () => { d?.el.remove(); d = null; };
+  t.onpointerdown = e => {
+    const b = e.target.closest('button'); if (!b || b.disabled || d) return;
+    e.preventDefault(); const i = +b.dataset.i, el = kur(i); el.classList.add('ucan');
+    d = {i, el, w: parseFloat(el.style.width), h: parseFloat(el.style.height), id: e.pointerId, x0: e.clientX, y0: e.clientY, git: false};
+    t.setPointerCapture(e.pointerId);
+  };
+  t.onpointermove = e => {
+    if (!d || e.pointerId !== d.id) return;
+    if (!d.git && Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 10) return;
+    if (!d.git) { d.git = true; document.body.appendChild(d.el); }
+    /* Parça parmağın üstünde durur ki çocuk görebilsin */
+    d.x = e.clientX - d.w / 2; d.y = e.clientY - d.h - 6; d.el.style.transform = `translate(${d.x}px,${d.y}px)`;
+  };
+  t.onpointerup = e => { if (!d || e.pointerId !== d.id) return; const q = d; iptal(); if (q.git) birak(q.i, q.x, q.y); else tik(q.i); };
+  t.onpointercancel = iptal;
+  return iptal;
+}
 function kabarcik(n = 26) {
   for (let i = 0; i < n; i++) {
     const b = document.createElement('i'), c = 10 + rnd(30); b.className = 'kab';
@@ -118,6 +141,7 @@ function sonra(ms, f) { const b = bilet; setTimeout(() => { if (b === bilet) f()
 
 function baslat(id) {
   if (sureDoldu()) return uyku();
+  bip(620, .07); /* ses sistemi oyun başlamadan ısınsın */
   if (aktif) OYUN[aktif].dur?.();
   aktif = id; turNo = 0; goster('oyun'); turKur();
 }
@@ -142,7 +166,7 @@ function setBitti() {
   if (sureDoldu()) return uyku();
   goster('perde');
   $('perde').className = 'scr on';
-  $('perde').innerHTML = `<div class="kutlama">${hayvan({renk: 'mavi', aks: 'sapka'})}</div><h2>Hepsini bitirdin!</h2>
+  $('perde').innerHTML = `${OYUN[id].kutla?.() || `<div class="kutlama">${hayvan({renk: 'mavi', aks: 'sapka'})}</div>`}<h2>Hepsini bitirdin!</h2>
     <div class="iki"><button id="pEv">Oyunlar</button><button id="pTekrar">Bir daha</button></div>`;
   $('pEv').onclick = menuye; $('pTekrar').onclick = () => baslat(id);
   kabarcik(40); soyle('Hepsini bitirdin! Harikasın!');

@@ -27,7 +27,6 @@ const istekSoz = i => i.tip === 'renk' ? `Yalnız ${RENKAD[i.renk]} balıkları 
 {
   let m = null, kare = 0;
   const KILIK = ['yok', 'sapka', 'gozluk', 'atki', 'sapka'], SOLEN = 10;
-  const AGIZ = `<g class="acik"><path d="M80 41 118 22Q125 40 108 60Z" fill="#8e1f2b" ${cizer}/><path d="M80 41 108 60Q94 64 78 53Z" fill="#fff" ${cizer}/><path d="M89 37 93 44 98 32 103 40 108 27 113 35 118 22ZM88 46 93 42 96 52 101 46 104 57Z" fill="#fff"/></g>`;
   const YOSUN = `<svg viewBox="0 0 360 90" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#1f8a6d" stroke-width="9" stroke-linecap="round"><path d="M22 92Q8 66 24 46T20 12M44 92Q56 72 44 54M318 92Q332 70 318 50T324 20M342 92Q332 74 344 58"/></g></svg>`;
   function istekGoster() {
     const i = m.istek;
@@ -109,7 +108,7 @@ const istekSoz = i => i.tip === 'renk' ? `Yalnız ${RENKAD[i.renk]} balıkları 
       cancelAnimationFrame(kare);
       const s = BESLE[lv - 1], renkler = karistir(['kirmizi', 'sari', 'mavi', 'yesil', 'mor']).slice(0, s.rs);
       m = {s, renkler, istek: istekKur(s, renkler), kalan: BESLE_SAYI, yenen: 0, hata: 0, f: [], sira: [], bos: 0, serit: -1, bekle: 1.200, solen: 0, yon: 1};
-      $('alan').innerHTML = `<div id="su" class="sahne${turNo}"><div class="yosun">${YOSUN}</div><div id="kopek"><span>${hayvan({renk: 'mavi', aks: KILIK[turNo]}, AGIZ)}</span></div></div>
+      $('alan').innerHTML = `<div id="su" class="sahne${turNo}"><div class="yosun">${YOSUN}</div><div id="kopek"><span>${hayvan({renk: 'mavi', aks: KILIK[turNo]}, KBAGIZ)}</span></div></div>
         <div class="dip"><div class="balon"><div id="istek"></div></div><div class="say">${'<i></i>'.repeat(BESLE_SAYI)}</div></div>`;
       this.yerles(); m.x = -m.kw; m.y = m.evy; istekGoster(); kare = requestAnimationFrame(don);
     },

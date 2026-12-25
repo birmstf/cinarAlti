@@ -33,7 +33,7 @@ function blokKur(lv) {
 
 /* ---------- Ekran ---------- */
 {
-  let m = null, H = 40, secili = null, tasi = null;
+  let m = null, H = 40, secili = null, birakTut = null;
   const kutu = (b, h) => `left:${b.c * h}px;top:${b.r * h - h * .175}px;width:${b.w * h}px;height:${h * 1.175}px;z-index:${20 - b.r}`;
   const koy = (b, cls = '') => { const e = document.createElement('div'); e.className = 'blk ' + cls; e.style.cssText = kutu(b, H); e.innerHTML = blokSvg(b.w, b.k); $('kurma').appendChild(e); return e; };
   function tepsiCiz() {
@@ -61,30 +61,11 @@ function blokKur(lv) {
       m = blokKur(lv); m.hata = 0; secili = null;
       $('alan').innerHTML = '<div class="pano"><div id="model"></div></div><div class="zemin"><div id="kurma"></div></div><div id="tepsi"></div>';
       this.yerles();
-      const t = $('tepsi');
-      t.onpointerdown = e => {
-        const b = e.target.closest('button'); if (!b || tasi) return;
-        e.preventDefault(); const i = +b.dataset.i, p = m.tepsi[i];
-        const el = document.createElement('div'); el.className = 'blk ucan'; el.style.cssText = `width:${p.w * H}px;height:${H * 1.175}px`; el.innerHTML = blokSvg(p.w, p.k);
-        tasi = {i, el, w: p.w, id: e.pointerId, x0: e.clientX, y0: e.clientY, git: false};
-        t.setPointerCapture(e.pointerId);
-      };
-      t.onpointermove = e => {
-        if (!tasi || e.pointerId !== tasi.id) return;
-        if (!tasi.git && Math.hypot(e.clientX - tasi.x0, e.clientY - tasi.y0) < 10) return;
-        if (!tasi.git) { tasi.git = true; document.body.appendChild(tasi.el); }
-        /* Blok parmağın biraz üstünde durur ki çocuk görebilsin */
-        tasi.x = e.clientX - tasi.w * H / 2; tasi.y = e.clientY - H * 1.3;
-        tasi.el.style.transform = `translate(${tasi.x}px,${tasi.y}px)`;
-      };
-      t.onpointerup = e => {
-        if (!tasi || e.pointerId !== tasi.id) return;
-        const d = tasi; tasi = null; d.el.remove();
-        if (!d.git) { secili = d.i; bip(700, .06); tepsiCiz(); return; }
-        const [x, y] = hucre(d.x, d.y + H * .175);
-        if (x > -d.w / 2 - .5 && x < m.sut && y > -1 && y < m.sat) birak(d.i, x, y, .85);
-      };
-      t.onpointercancel = () => { tasi?.el.remove(); tasi = null; };
+      birakTut = surukle($('tepsi'), {
+        kur: i => { const p = m.tepsi[i], e = document.createElement('div'); e.className = 'blk'; e.style.cssText = `width:${p.w * H}px;height:${H * 1.175}px`; e.innerHTML = blokSvg(p.w, p.k); return e; },
+        tik: i => { secili = i; bip(700, .06); tepsiCiz(); },
+        birak: (i, px, py) => { const w = m.tepsi[i].w, [x, y] = hucre(px, py + H * .175); if (x > -w / 2 - .5 && x < m.sut && y > -1 && y < m.sat) birak(i, x, y, .85); }
+      });
       /* Sürükleyemeyen için: önce bloğa, sonra yerine dokun */
       $('kurma').onclick = e => {
         if (secili === null) return;
@@ -103,6 +84,6 @@ function blokKur(lv) {
       K.style.cssText = `width:${m.sut * H}px;height:${m.sat * H}px;--h:${H}px`; K.innerHTML = ''; m.l.filter(b => b.ok).forEach(b => koy(b));
       tepsiCiz();
     },
-    dur() { tasi?.el.remove(); tasi = null; }
+    dur() { birakTut?.(); birakTut = null; }
   };
 }

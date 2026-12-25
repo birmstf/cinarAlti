@@ -50,9 +50,11 @@ Her aşamanın sonunda telefonda denenip taş/kart boyutu ve renkler birlikte de
 ## Mercan Koyu (çocuk sayfası, `cocuk.html`)
 5 yaşındaki bir çocuk için ayrı sayfa; köpek balığı ve blok temalı dikkat oyunları. Kaydı `cocukodasi` anahtarında, Çınaraltı'nınkinden ayrı.
 - Aynısını Bul (görsel tarama, 8 seviye), Blok Ustası (modele bakıp kurma, 6 seviye, 17 model), Aç Köpek Balığı (yalnız isteneni seçme, kendini tutma, 7 seviye)
+- Balık Korosu (dinleme ve sıralama, 7 seviye): dört şarkıcının ezgisini tekrarlama; 4. ve 6. seviyede şarkıcı gösterilmez, sesten bulunur. Yanlışta ezgi gösterilerek yeniden çalar.
+- Akvaryum (parça-bütün, 5 seviye, 9 hayvan): bloktan hayvan parçalarını gölgeye yerleştirme; biten hayvan `S.tank`'ta kalır (son 12). `CANLI` sırasını değiştirme, sona ekle: kayıt sıra numarasını tutar.
 - Okuma gerekmez: örnek resim + telefonun Türkçe sesi. Kaybetmek yok. Seviye çocuğa göre kendiliğinden iner çıkar.
 - Aç Köpek Balığı: köpek balığı balığa yüzüp yer, şişer, geğirir; her turda başka koy ve kılık, set sonunda 10 saniyelik şölen (kural yok, seviyeye sayılmaz). Komiklik yalnız doğruya bağlı kalsın.
 - Bir set 5 tur. Günlük süre varsayılan 15 dakika; dolunca tur sonunda köpek balığı uyur. Ayarlar çarpma sorusunun arkasında.
-- [x] Üç oyun, günlük süre, büyükler için ayarlar; tarayıcıda 360 px ve yatayda denendi
+- [x] Beş oyun, günlük süre, büyükler için ayarlar; tarayıcıda 360 px ve yatayda denendi
 - [ ] Gerçek telefonda, çocukla denemek
-- [ ] Fikirler: ses sırasını tekrarlama (dinleme, bellek), iki resim arasındaki farkları bulma, gölge eşleştirme
+- [ ] Fikirler: iki resim arasındaki farkları bulma, gölge eşleştirme

@@ -17,14 +17,16 @@ h1,h2{font-weight:900;line-height:1.05;margin:0}
 #menu header{display:flex;align-items:center;gap:10px;width:100%;max-width:900px;justify-content:space-between}
 h1{font-size:clamp(34px,10vw,54px)}
 #maskot{width:clamp(104px,30vw,160px);flex:none;animation:suz 4s ease-in-out infinite}
-.kartlar{flex:1;display:grid;grid-auto-rows:minmax(132px,1fr);gap:16px;width:100%;max-width:900px}
-.kart{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:30px;padding:12px 14px 14px;border:4px solid var(--koyu);box-shadow:0 7px 0 var(--koyu);background:#dff6fa;overflow:hidden}
+.kartlar{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(134px,1fr);gap:16px;width:100%;max-width:900px}
+.kart{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:30px;padding:12px 8px 14px;border:4px solid var(--koyu);box-shadow:0 7px 0 var(--koyu);background:#dff6fa;overflow:hidden}
 .kart:nth-child(2){background:var(--sari)}
 .kart:nth-child(3){background:#ffb3a0}
+.kart:nth-child(4){background:#d9c8f7}
+.kart:nth-child(5){background:#c4efcf;grid-column:1/-1}
 .kart:active,.iki button:active{transform:translateY(5px);box-shadow:0 2px 0 var(--koyu)}
 .res{flex:1;min-height:0;width:100%;position:relative}
 .res svg{position:absolute;inset:0}
-.kart b{font-size:26px;font-weight:900;line-height:1.1}
+.kart b{font-size:clamp(20px,5.800vw,28px);font-weight:900;line-height:1.1}
 .buyukdgm{min-height:48px;padding:0 18px;font-size:18px;font-weight:800}
 
 /* Oyun çerçevesi */
@@ -87,7 +89,7 @@ h1{font-size:clamp(34px,10vw,54px)}
 #kopek{position:absolute;left:0;top:0;width:var(--kw);height:calc(var(--kw)*.73);z-index:4;pointer-events:none}
 #kopek span{display:block;height:100%;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.800,.5,1)}
 .acik{display:none}
-.acti .acik{display:inline}
+.acti .acik,.soyler .acik{display:inline}
 .kopuk{position:absolute;width:13px;height:13px;margin:-6px;border-radius:50%;background:rgba(255,255,255,.75);border:2px solid var(--koyu);z-index:5;pointer-events:none;animation:kopuk .6s ease-out forwards}
 .gurk{position:absolute;z-index:6;padding:6px 18px;border-radius:26px;background:#fff;border:4px solid var(--koyu);font-size:32px;font-weight:900;line-height:1.200;animation:zipla .5s}
 .dip{display:flex;align-items:center;justify-content:center;gap:18px;padding:12px;background:var(--kum)}
@@ -95,6 +97,38 @@ h1{font-size:clamp(34px,10vw,54px)}
 .balon::before{content:"";position:absolute;left:50%;top:-13px;width:20px;height:20px;background:#fff;border:solid var(--koyu);border-width:4px 0 0 4px;transform:translateX(-50%) rotate(45deg)}
 #istek b{display:flex;align-items:center;justify-content:center;height:72px;font-size:30px;font-weight:900}
 .dip .say{max-width:100px}
+
+/* Balık Korosu */
+.sef{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 10px 8px;padding:8px 16px;background:#fff;border:4px solid var(--koyu);border-radius:24px}
+#isaret{font-size:46px;line-height:1.200}
+.sef .say i{width:28px;height:28px}
+#koro{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:12px;padding:4px 12px 16px}
+#koro button{position:relative;border:4px solid var(--koyu);border-radius:30px;padding:12px;background:#cfe6fb;touch-action:none;transition:filter .25s}
+#koro button:nth-child(2){background:#fff3c4}
+#koro button:nth-child(3){background:#e6d9fb}
+#koro button:nth-child(4){background:#ffd6cf}
+#koro.k3 button:nth-child(3){grid-column:1/3;justify-self:center;width:calc(50% - 6px)}
+#koro span{display:block;position:absolute;inset:12px}
+#koro.dinle button:not(.soyler){filter:saturate(.7) brightness(.93)}
+#koro .soyler{background:#fff!important;box-shadow:0 0 0 6px var(--sari);z-index:2}
+.soyler span{animation:zipla .5s}
+.soyler::after{content:"♪";position:absolute;right:12px;top:2px;font-size:36px;font-weight:900;line-height:1.200}
+
+/* Akvaryum */
+.a-akv{align-items:center;justify-content:space-between;gap:8px;padding:0 10px 10px}
+.tank{position:relative;overflow:hidden;width:100%;height:104px;flex:none;border:4px solid var(--koyu);border-radius:20px;background:linear-gradient(#dff8fb,#8bdbe8 78%,var(--kum) 79%)}
+.sakin{position:absolute;left:0;width:100%;height:36%;pointer-events:none;animation:gez var(--s) linear infinite;animation-delay:var(--g)}
+.sakin span{display:block;width:62px;height:100%;pointer-events:auto;animation:suz 2.600s ease-in-out infinite}
+.sakin span:active{scale:1.300}
+.tezgah{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%}
+#yapi{position:relative}
+.golge{position:absolute;inset:0}
+#yapi.canli{transition:transform 1.100s ease-in-out;animation:zipla .7s;z-index:30;pointer-events:none}
+.a-akv #tepsi{min-height:190px;gap:4px 8px}
+#tepsi .bos{visibility:hidden}
+.buyuktank{height:min(46vh,380px);max-width:640px}
+.buyuktank .sakin{height:22%}
+.buyuktank .sakin span{width:96px}
 
 /* Bitiş ve uyku */
 #perde{align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
@@ -134,6 +168,7 @@ h1{font-size:clamp(34px,10vw,54px)}
 @keyframes ham{50%{scale:1.100 .9}}
 @keyframes otur{0%{translate:0 -10px}}
 @keyframes yan{50%{opacity:.15}}
+@keyframes gez{from{transform:translateX(-100px)}to{transform:translateX(100%)}}
 @keyframes titre{50%{translate:3px 0}}
 @keyframes solen{50%{filter:saturate(1.500) brightness(1.080)}}
 @keyframes yosun{50%{transform:skewX(4deg)}}
@@ -141,19 +176,26 @@ h1{font-size:clamp(34px,10vw,54px)}
 @keyframes kab{to{transform:translateY(-120vh)}}
 
 @media(prefers-reduced-motion:reduce){.kab{display:none}#maskot,.bk span,.kutlama,.yosun,#su.solen{animation:none}}
-@media(orientation:landscape){.kartlar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(orientation:landscape){.kartlar{grid-template-columns:repeat(5,minmax(0,1fr))}.kart:nth-child(5){grid-column:auto}}
 @media(orientation:landscape) and (max-height:560px){
   #menu{padding:8px 16px;gap:8px}
   h1{font-size:34px}#maskot{width:84px}
-  .kart b{font-size:21px}
+  .kart b{font-size:19px}
   .kartlar{grid-auto-rows:minmax(130px,1fr)}
   #oyun{flex-direction:row}
   .ust{flex-direction:column;width:76px}
   #turlar{flex-direction:column;gap:6px}
   #turlar i{width:22px;height:22px}
-  .a-bul,.a-besle{flex-direction:row!important}
+  .a-bul,.a-besle,.a-koro{flex-direction:row!important}
   .ornek{flex-direction:column;margin:8px 0;width:150px}
   .ornek svg{width:112px;height:82px}
+  .sef{flex-direction:column;margin:8px 0;width:110px;padding:8px}
+  #koro{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:8px;gap:8px}
+  #koro.k3 button:nth-child(3){grid-column:auto;width:auto;justify-self:stretch}
+  .a-akv{display:grid!important;grid-template:74px minmax(0,1fr)/minmax(0,1fr) 36%;padding:8px;gap:6px 8px}
+  .a-akv .tank{height:74px}
+  .a-akv #tepsi{grid-column:2;grid-row:1/3;width:100%;min-height:0}
+  .buyuktank{height:44vh}
   .a-blok{flex-direction:row!important;padding:8px}
   .pano{padding:12px 14px 8px}
   #tepsi{width:auto;flex:0 1 26%;align-self:stretch}

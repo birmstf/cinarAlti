@@ -13,4 +13,4 @@ npx serve .
 
 Ayrıntılı plan: [PLAN.md](PLAN.md)
 
-Çocuklar için ayrı sayfa: `cocuk.html` (Mercan Koyu), köpek balıklı ve bloklu üç dikkat oyunu.
+Çocuklar için ayrı sayfa: `cocuk.html` (Mercan Koyu), köpek balıklı ve bloklu beş dikkat oyunu.

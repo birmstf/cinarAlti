@@ -7,10 +7,13 @@
   const ev = modelOku({ad: '', s: ['..M...', 'M.MmN.', 'MmMmBb', '..K...', 'SsSsYy'].slice(0, 3)});
   $('resBlok').innerHTML = `<svg viewBox="-20 -12 280 136">${[...ev.l].sort((a, b) => b.r - a.r).map(b => `<svg x="${b.c * 40}" y="${b.r * 40 - 7}" width="${b.w * 40}" height="47" viewBox="0 0 ${b.w * 40} 47">${blokSvg(b.w, b.k).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`).join('')}</svg>`;
   $('resBesle').innerHTML = `<svg viewBox="0 0 200 110">${g(2, 28, {renk: 'mavi'}, 1.020)}${g(140, 8, {tur: 'balik', renk: 'sari'}, .42, -8)}${g(142, 68, {tur: 'balik', renk: 'kirmizi'}, .42, 6)}</svg>`;
+  const sar = (i, x, y, b) => `<svg class="soyler" x="${x}" y="${y}" width="${124 * b}" height="${90 * b}" viewBox="-2 -17 124 90">${SARKICI[i].cizim().replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`;
+  $('resKoro').innerHTML = `<svg viewBox="0 0 200 110">${sar(0, 4, 0, .72)}${sar(2, 108, 0, .68)}${sar(3, 14, 58, .6)}${sar(1, 112, 60, .6)}</svg>`;
+  $('resAkv').innerHTML = `<svg viewBox="0 0 200 74">${[[6, ['M', 'M', 'G', 'M', 'G'], 4, 4, 92], [0, ['K', 'S', 'T'], 112, 2, 42], [2, ['P', 'Y', 'P', 'Y'], 156, 26, 40]].map(([t, k, x, y, w]) => `<svg x="${x}" y="${y}" width="${w}" height="${w * .75}" viewBox="0 0 ${canliOku(t).sut * 40} ${canliOku(t).sat * 40 + 7}">${canliSvg({t, k}).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`).join('')}</svg>`;
 
   document.querySelectorAll('[data-oyun]').forEach(b => b.onclick = () => baslat(b.dataset.oyun));
   $('ev').onclick = menuye;
-  $('tekrar').onclick = () => soyle(soz);
+  $('tekrar').onclick = () => aktif && OYUN[aktif].tekrar ? OYUN[aktif].tekrar() : soyle(soz);
 
   /* ---------- Büyükler için ----------
      Çarpma sorusu çocuğun ayarlara girmesini önler */
@@ -51,6 +54,8 @@
     const s = JSON.parse(localStorage.getItem('cocukodasi'));
     if (s) { Object.assign(S, s, {lv: {...S.lv, ...s.lv}, iyi: {...S.iyi, ...s.iyi}, set: {...S.set, ...s.set}}); for (const id in OYUN) S.lv[id] = Math.min(Math.max(S.lv[id], 1), OYUN[id].max); }
   } catch (e) {}
+  if (!Array.isArray(S.tank)) S.tank = [];
+  S.tank = S.tank.filter(x => CANLI[x?.t] && Array.isArray(x.k));
   gunuTazele();
   if (history.state?.ic) history.back();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
