@@ -26,15 +26,18 @@ Mahjong (Vita Mahjong tarzı) ve Solitaire seven, yaşça büyük bir oyuncu iç
 - Yayın: GitHub Pages (ücretsiz). İstenirse sonra APK (Capacitor veya TWA)
 
 ## Aşamalar
-1. **Ana menü ve Mahjong** — bitti (`index.html`), masaüstü tarayıcıda telefon boyutlarında test edildi; gerçek telefonda denenecek
-2. Solitaire
-3. Sudoku ve Spider Solitaire
+1. **Ana menü ve Mahjong** — bitti, masaüstü tarayıcıda telefon boyutlarında test edildi; gerçek telefonda denenecek
+2. **Solitaire** — bitti, telefonda denenecek
+3. **Sudoku ve Spider Solitaire** — bitti, telefonda denenecek
 4. Ayarlar (yazı boyutu, ses), istatistikler, PWA kurulumu, GitHub Pages yayını
 
 Her aşamanın sonunda telefonda denenip taş/kart boyutu ve renkler birlikte değerlendirilir.
 
 ## Durum
 - [x] Plan
-- [x] Aşama 1: Ana menü ve Mahjong; üç seviye baştan sona oynanarak test edildi (360 px dikey, yatay), oyunlar tek dosyada (`index.html`)
-- [ ] Aşama 1'i telefonda denemek, gerekirse dosyaları ayırmak (`js/`, `css/`)
-- [ ] Aşama 2–4
+- [x] Aşama 1: Ana menü ve Mahjong; üç seviye baştan sona oynanarak test edildi (360 px dikey, yatay)
+- [x] Dosyalar `js/` ve `css/` altına ayrıldı
+- [x] Aşama 2: Solitaire (1 ve 3 kart); her yeni oyun bitirilebilir bir dağıtım olarak aranır
+- [x] Aşama 3: Sudoku (tek çözümlü, 3 seviye) ve Spider (1, 2, 4 takım; 4 takımda dağıtım rastgele)
+- [ ] Dört oyunu gerçek telefonda denemek
+- [ ] Aşama 4
