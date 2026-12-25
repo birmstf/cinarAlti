@@ -62,7 +62,7 @@ h1{font-size:clamp(36px,9vw,52px);line-height:1.05;margin:0 0 6px;font-weight:90
 .btns button small{display:block;font-size:calc(16px*var(--fs));font-weight:700;opacity:.8}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#1d1a14;color:#fff;padding:12px 20px;border-radius:14px;font-weight:800;font-size:calc(18px*var(--fs));opacity:0;transition:opacity .3s;pointer-events:none;z-index:60000;text-align:center;max-width:90vw}
 .toast.on{opacity:1}
-#sud.on~.toast,#kel.on~.toast{top:6px;bottom:auto}
+#sud.on~.toast,#kel.on~.toast,#vad.on~.toast{top:6px;bottom:auto}
 .cf{position:fixed;top:-24px;width:11px;height:17px;z-index:49000;animation:fall 3s linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(115vh) rotate(800deg)}}
 /* Kartlar */
@@ -79,7 +79,6 @@ h1{font-size:clamp(36px,9vw,52px);line-height:1.05;margin:0 0 6px;font-weight:90
 .k .lg{position:absolute;left:24%;bottom:7%;width:52%}
 
 /* Bölüm yolculuğu */
-.card.wide{grid-column:1/-1}
 .yol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:min(56vh,460px);overflow-y:auto;margin-bottom:14px;padding:4px;position:relative}
 .yol button{min-height:64px;border:0;border-radius:16px;background:#e9dfc4;color:#1d1a14;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .yol b{font-size:calc(22px*var(--fs));line-height:1;font-weight:900}
@@ -104,6 +103,27 @@ h1{font-size:clamp(36px,9vw,52px);line-height:1.05;margin:0 0 6px;font-weight:90
 .kr{position:relative;flex:none;width:var(--kr);height:var(--kr);border-radius:50%;background:rgba(0,0,0,.2);touch-action:none}
 .kr button{position:absolute;width:58px;height:58px;margin:-29px;border:0;border-radius:50%;background:var(--ivory);color:#1b2a5c;font-weight:900;font-size:33px;line-height:1;padding:0;box-shadow:0 4px 0 #c9b88c;transition:left .25s,top .25s}
 .kr button.on{background:#ffd95a;box-shadow:0 0 0 3px #ff8c00}
+
+/* Vadi */
+#vad-area{padding:0;overflow:hidden;touch-action:none;background:rgba(0,0,0,.14)}
+#vad-svg{position:absolute;inset:0;width:100%;height:100%}
+.vs{fill:rgba(255,255,255,.13);stroke:#fff8ea;stroke-width:5;stroke-dasharray:16 12}
+.vg{fill:none;stroke:#ff8c00;stroke-width:10}
+.vn rect{fill:#1d1a14;opacity:.85}
+.vn text{fill:#fff;font-size:42px;font-weight:900;text-anchor:middle}
+.vq{position:absolute;top:4px;left:6px;right:6px;display:flex;gap:6px;pointer-events:none}
+.vq span,.vq b{display:flex;align-items:center;justify-content:center;gap:4px;height:40px;border-radius:12px;background:var(--ivory);color:#1d1a14;font-size:17px;font-weight:800;white-space:nowrap}
+.vq span{flex:1}
+.vq svg{width:26px;height:26px;flex:none}
+.vq b{padding:0 10px;background:var(--gold);font-weight:900}
+.vp{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:8px 8px 0}
+.vp button{min-height:64px;border:0;border-radius:16px;font-weight:900;font-size:19px;padding:0 4px;background:var(--ivory);color:#1d1a14}
+.vp #vad-ok{background:var(--gold)}
+.vp button:disabled{opacity:.45}
+.vc{display:flex;align-items:center;gap:6px}
+.vc>svg{width:78px;height:78px}
+.vc div{display:flex;flex-direction:column;align-items:center;font-size:16px;font-weight:800;line-height:1.1;color:#cfe5d8}
+.vc div svg{width:44px;height:44px}
 
 /* Sudoku */
 .sgrid{display:grid;grid-template:repeat(9,1fr)/repeat(9,1fr);background:#fffdf5;border:3px solid #1b2a5c;border-radius:8px;overflow:hidden;color:#1f4fa8}
@@ -139,6 +159,10 @@ h1{font-size:clamp(36px,9vw,52px);line-height:1.05;margin:0 0 6px;font-weight:90
   .kr{grid-column:2;grid-row:1/3;align-self:center}
   .kcur button{padding:0 9px;font-size:18px}
   .kcur output{font-size:21px}
+  .vp{grid-template-columns:118px;align-content:center;padding:6px}
+  .vc{justify-content:center}
+  .vc>svg{width:62px;height:62px}
+  .vc div{font-size:0}
   .yol{grid-template-columns:repeat(6,minmax(0,1fr))}
   .pad{grid-template-columns:repeat(3,52px);align-content:center;padding:4px}
   #sud .bar{width:112px}

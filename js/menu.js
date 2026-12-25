@@ -31,11 +31,11 @@
   }
   const STATS = [
     ['Mahjong', {kolay: 'Kolay', orta: 'Orta', zor: 'Zor'}], ['Solitaire', {sol1: '1 kart', sol3: '3 kart'}],
-    ['Sudoku', {sudkolay: 'Kolay', sudorta: 'Orta', sudzor: 'Zor'}], ['Spider', {spi1: '1 takım', spi2: '2 takım', spi4: '4 takım'}], ['Kelime', {}]];
+    ['Sudoku', {sudkolay: 'Kolay', sudorta: 'Orta', sudzor: 'Zor'}], ['Spider', {spi1: '1 takım', spi2: '2 takım', spi4: '4 takım'}], ['Kelime', {}], ['Vadi', {vadkisa: 'Kısa gezi', vaduzun: 'Uzun gezi'}]];
   function stats() {
     const yol = {Mahjong: 'mj', Kelime: 'kel'}, el = document.createElement('div'), any = Object.values(S.stats).some(x => x.won); el.className = 'st';
     el.innerHTML = STATS.map(([g, ks]) => `<h3>${g}</h3>` + (yol[g] ? `<div><span>Yolculuk</span><span>${yolText(yol[g], GAMES[yol[g]].yol)}</span></div>` : '') + Object.entries(ks).map(([k, n]) => {
-      const st = S.stats[k]; return `<div><span>${n}</span><span>${st?.won ? `${st.won} kez · en iyi ${fmt(st.best)}` : 'Henüz bitmedi'}</span></div>`;
+      const st = S.stats[k]; return `<div><span>${n}</span><span>${st?.won ? `${st.won} kez · en iyi ${bestText(st)}` : 'Henüz bitmedi'}</span></div>`;
     }).join('')).join('');
     menuDialog('İstatistikler', el, [{...close, c: 'pri'}, any && {t: 'Hepsini sıfırla', f: () => menuDialog('Emin misin?', 'Bitirme sayıları ve en iyi süreler silinecek. Yarım kalan oyunlar ve bölüm yolculuğun durur.', [
       {t: 'Hayır, kalsın', c: 'pri', f: stats}, {t: 'Evet, sıfırla', f: () => { S.stats = {}; save(); stats(); }}])}]);
@@ -49,7 +49,8 @@
   $('install').onclick = () => { $('install').hidden = true; prompt?.prompt(); prompt = null; };
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-  $('artKel').innerHTML = `<rect width="400" height="130" rx="14" fill="#0e4a3b"/>` + [...'KELİME'].map((h, i) => `<g transform="rotate(${i % 2 ? 4 : -4} ${65 + i * 54} 65)"><rect x="${43 + i * 54}" y="45" width="46" height="46" rx="9" fill="#c7b27c"/><rect x="${41 + i * 54}" y="41" width="46" height="46" rx="9" fill="#fffdf5"/><text x="${64 + i * 54}" y="75" text-anchor="middle" font-size="31" font-weight="900" fill="${i % 2 ? RED : NAVY}" font-family="Nunito,sans-serif">${h}</text></g>`).join('');
+  $('artKel').innerHTML = felt + [...'KELİME'].map((h, i) => { const x = 23 + i % 3 * 54, y = 12 + Math.floor(i / 3) * 56; return `<rect x="${x + 3}" y="${y + 4}" width="46" height="46" rx="9" fill="#c7b27c"/><rect x="${x}" y="${y}" width="46" height="46" rx="9" fill="#fffdf5"/><text x="${x + 23}" y="${y + 34}" text-anchor="middle" font-size="31" font-weight="900" fill="${i % 2 ? RED : NAVY}" font-family="Nunito,sans-serif">${h}</text>`; }).join('');
+  $('artVad').innerHTML = felt + [[100, 41, 'ookkcc'], [66, 100, 'ttnccn'], [134, 100, 'kkttoo']].map(([x, y, e]) => `<g transform="translate(${x} ${y - 6}) scale(.385)">${vart(e, x)}</g>`).join('');
 
   document.querySelectorAll('[data-game]').forEach(b => b.onclick = () => enter(b.dataset.game));
   try { const s = upgrade(JSON.parse(localStorage.getItem('oyunodasi'))); if (s) Object.assign(S, s, {yol: {...S.yol, ...s.yol}}); } catch (e) {}

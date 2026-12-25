@@ -43,5 +43,6 @@ Her aşamanın sonunda telefonda denenip taş/kart boyutu ve renkler birlikte de
 - [x] Aşama 4: Ayarlar (yazı boyutu, ses, Sudoku hataları), istatistikler, PWA (internetsiz çalışma, ana ekrana ekleme)
 - [x] Mahjong'a 13 yeni şekil ve 48 bölümlük yolculuk (yıldızlı)
 - [x] Kelime oyunu: 60 bölüm, ek kelimeler Zemberek sözlüğünden tanınır
-- [ ] Sonraki fikirler: tavla, günün oyunu, FreeCell, dama, okey
-- [ ] GitHub Pages yayını: depo gizli; ücretsiz hesapta önce herkese açık yapılması gerekiyor
+- [x] Vadi: altıgen karo oyunu (30 ve 60 karo, serbest); çizimler ve kurallar özgün
+- [ ] Sonraki fikirler: renk sıralama, tavla, günün oyunu, FreeCell, dama, okey
+- [x] GitHub Pages yayını: https://birmstf.github.io/cinarAlti/

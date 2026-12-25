@@ -4,10 +4,13 @@ const rnd = n => Math.floor(Math.random() * n);
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const fmt = s => `${Math.floor(s / 60)} dk ${s % 60} sn`;
 
+/* En iyi sonuç: puanlı oyunlarda p, ötekilerde süre */
+const bestText = st => st.p ? `${st.p} puan` : fmt(st.best);
+
 /* ---------- Kayıt ----------
    Her oyunun durumu S[id] altında; ortak alanlar: h (geri al), t (saniye), done. */
 const SAVE_V = 2;
-const S = {v: SAVE_V, screen: 'menu', sound: true, sudErr: true, font: 0, stats: {}, mj: null, sol: null, sud: null, spi: null, kel: null, yol: {mj: [], kel: []}};
+const S = {v: SAVE_V, screen: 'menu', sound: true, sudErr: true, font: 0, stats: {}, mj: null, sol: null, sud: null, spi: null, kel: null, vad: null, yol: {mj: [], kel: []}};
 function save() { try { localStorage.setItem('oyunodasi', JSON.stringify(S)); } catch (e) {} }
 
 /* Oyunlar buraya kendini yazar: {open, choose, layout} */
@@ -40,9 +43,10 @@ const ICON = {
   shuf: '<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
   newg: '<path d="M12 5v14M5 12h14"/>',
   note: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+  far: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500 21 21M7.500 10.500h6"/>',
   err: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>'
 };
-const TOOL = {undo: 'Geri al', hint: 'İpucu', shuf: 'Karıştır', newg: 'Yeni', note: 'Not', err: 'Hata'};
+const TOOL = {undo: 'Geri al', hint: 'İpucu', shuf: 'Karıştır', newg: 'Yeni', note: 'Not', err: 'Hata', far: 'Uzak'};
 /* Düğmeler `${id}-undo` gibi, alt başlık `${id}-sub`, oyun alanı `${id}-area` kimliğini alır */
 function gameScreen(id, title, tools, extra = '') {
   const el = document.createElement('section');
@@ -83,21 +87,21 @@ function closeDlg() { document.querySelectorAll('.cf').forEach(c => c.remove());
 function levelDialog(id, text, list, restart) {
   const b = list.map((o, i) => {
     const st = S.stats[o.k];
-    return {t: o.t, s: o.s || (st?.won ? `${st.won} kez bitirdin · en iyi ${fmt(st.best)}` : 'Henüz bitirmedin'), c: i ? '' : 'pri',
+    return {t: o.t, s: o.s || (st?.won ? `${st.won} kez bitirdin · en iyi ${bestText(st)}` : 'Henüz bitirmedin'), c: i ? '' : 'pri',
       f: () => { closeDlg(); show(id, true); o.f(); }};
   });
   if (active(id) && restart) b.push({t: 'Bu oyunu baştan başlat', f: () => { closeDlg(); restart(); }});
   b.push(active(id) ? {t: 'Vazgeç', f: closeDlg} : {t: 'Menüye dön', f: () => { closeDlg(); show('menu'); }});
   dialog('Hangi oyun?', text, b);
 }
-/* Oyun bitti: istatistik, kutlama, pencere. statKey boşsa istatistik tutmaz; next: ilk düğme */
-function finish(id, statKey, text, next) {
+/* Oyun bitti: istatistik, kutlama, pencere. statKey boşsa istatistik tutmaz; next: ilk düğme, extra: ek düğme */
+function finish(id, statKey, text, next, extra) {
   const m = S[id]; m.done = true;
   const st = statKey ? S.stats[statKey] ||= {won: 0, best: 0} : {won: 0, best: 0};
   st.won++; const rec = !st.best || m.t < st.best; if (rec) st.best = m.t;
   save(); sfx.win(); confetti();
   setTimeout(() => S[id] === m && S.screen === id && !dlgOpen && dialog('Tebrikler!', `${text} Süre: ${fmt(m.t)}${rec && st.won > 1 ? ' — yeni rekor!' : ''}`, [
-    next || {t: 'Yeni oyun', c: 'pri', f: () => GAMES[id].choose()},
+    next || {t: 'Yeni oyun', c: 'pri', f: () => GAMES[id].choose()}, extra,
     {t: 'Menüye dön', f: () => { closeDlg(); show('menu'); }}
   ]), 500);
 }

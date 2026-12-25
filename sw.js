@@ -1,10 +1,10 @@
 /* İnternetsiz çalışma: bütün dosyalar ilk açılışta saklanır, sonra hep saklanandan açılır.
    ÖNEMLİ: Herhangi bir dosya değişince VERSION'ı artır, yoksa telefonlar eski sürümde kalır.
    Yeni dosya eklersen FILES listesine de yaz. */
-const VERSION = 2;
+const VERSION = 3;
 const PREFIX = 'cinaralti-', CACHE = PREFIX + VERSION;
 const FILES = ['./', 'index.html', 'manifest.json', 'css/style.css',
-  'js/core.js', 'js/mahjong.js', 'js/cards.js', 'js/solitaire.js', 'js/spider.js', 'js/sudoku.js', 'js/kelime-veri.js', 'js/kelime.js', 'js/menu.js',
+  'js/core.js', 'js/mahjong.js', 'js/cards.js', 'js/solitaire.js', 'js/spider.js', 'js/sudoku.js', 'js/kelime-veri.js', 'js/kelime.js', 'js/vadi.js', 'js/menu.js',
   'fonts/nunito-latin.woff2', 'fonts/nunito-latin-ext.woff2', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => e.waitUntil(
